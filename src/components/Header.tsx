@@ -1,4 +1,5 @@
 import { Link, NavLink } from "react-router-dom";
+import ThemeToggle from "./ThemeToggle";
 
 // Cabecera común: aparece en todas las páginas de la aplicación
 export default function Header() {
@@ -15,6 +16,8 @@ export default function Header() {
           <NavLink to="/">Inicio</NavLink>
           <NavLink to="/recetas">Recetas</NavLink>
         </nav>
+
+        <ThemeToggle />
       </div>
     </header>
   );

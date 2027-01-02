@@ -1,12 +1,26 @@
-/* Variables de color: si se cambian aquí, cambian en toda la aplicación.
-   Más adelante permitirán crear el tema oscuro. */
+/* Colores del tema claro. Al cambiar una variable,
+   cambia en todos los sitios donde se usa */
 :root {
+  color-scheme: light;
   --color-fondo: #faf7f2;
   --color-superficie: #ffffff;
   --color-texto: #2b2420;
   --color-texto-suave: #655a52;
   --color-principal: #b0451c;
+  --color-sobre-principal: #ffffff;
   --color-borde: #e3dad0;
+}
+
+/* Colores del tema oscuro: mismas variables con otros valores */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-fondo: #1c1815;
+  --color-superficie: #2a2420;
+  --color-texto: #f3ece4;
+  --color-texto-suave: #b9aba0;
+  --color-principal: #f0935f;
+  --color-sobre-principal: #1c1815;
+  --color-borde: #463b34;
 }
 
 /* El ancho de cada elemento incluye su relleno y su borde */
@@ -64,6 +78,7 @@ body {
 .menu {
   display: flex;
   gap: 8px;
+  margin-left: auto; /* Empuja el menú hacia la derecha */
 }
 
 /* Gestalt, similitud: mismo aspecto porque cumplen la misma función */
@@ -81,7 +96,7 @@ body {
 /* NavLink pone la clase "active" en la página actual */
 .menu a.active {
   background-color: var(--color-principal);
-  color: #ffffff;
+  color: var(--color-sobre-principal);
 }
 
 /* ---------- Botón ---------- */
@@ -91,7 +106,7 @@ body {
   padding: 10px 18px;
   border-radius: 8px;
   background-color: var(--color-principal);
-  color: #ffffff;
+  color: var(--color-sobre-principal);
   text-decoration: none;
 }
 
@@ -222,4 +237,18 @@ body {
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 16px;
   margin-bottom: 16px;
+}
+/* ---------- Selector de tema ---------- */
+.boton-tema {
+  padding: 8px 14px;
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  font: inherit;
+  cursor: pointer;
+}
+
+.boton-tema:hover {
+  border-color: var(--color-principal);
 }
