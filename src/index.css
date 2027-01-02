@@ -34,6 +34,7 @@ body {
   color: var(--color-principal);
   line-height: 1.2;
 }
+
 /* ---------- Cabecera ---------- */
 .cabecera {
   background-color: var(--color-superficie);
@@ -92,4 +93,62 @@ body {
   background-color: var(--color-principal);
   color: #ffffff;
   text-decoration: none;
+}
+
+/* ---------- Listado de recetas ---------- */
+/* Cuadrícula: pone tantas columnas como quepan de 230px o más */
+.lista-recetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 24px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Gestalt, similitud: todas las recetas tienen el mismo aspecto */
+.tarjeta {
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: 12px;
+}
+
+.tarjeta img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  /* Recorta la foto sin deformarla */
+}
+
+/* Gestalt, proximidad: los textos van juntos y cerca de su foto */
+.tarjeta-datos {
+  padding: 14px 16px;
+}
+
+.tarjeta-datos h2 {
+  margin: 0 0 4px;
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+
+.tarjeta-datos p {
+  margin: 0;
+  color: var(--color-texto-suave);
+  font-size: 0.9rem;
+}
+
+/* ---------- Mensajes ---------- */
+.mensaje {
+  padding: 16px;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+}
+
+.mensaje-error {
+  border-color: var(--color-principal);
+  color: var(--color-principal);
 }

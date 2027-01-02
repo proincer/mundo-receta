@@ -1,4 +1,7 @@
 import { useEffect, useState } from "react";
+import ErrorMessage from "../components/ErrorMessage";
+import Loading from "../components/Loading";
+import RecipeList from "../components/RecipeList";
 import Title from "../components/Title";
 import { getRecipesByLetter } from "../services/recipeService";
 import type { Recipe } from "../types/recipe";
@@ -27,20 +30,14 @@ export default function RecipesPage() {
     loadRecipes();
   }, []); // Lista vacía: no se repite al cambiar los estados
 
-  return (
+   return (
     <main className="contenedor">
       <Title text="Recetas" />
 
       {/* Solo se muestra uno de los tres bloques */}
-      {loading && <p>Cargando recetas...</p>}
-      {error && <p>{error}</p>}
-      {!loading && !error && (
-        <ul>
-          {recipes.map((recipe) => (
-            <li key={recipe.idMeal}>{recipe.strMeal}</li>
-          ))}
-        </ul>
-      )}
+      {loading && <Loading text="Cargando recetas..." />}
+      {error && <ErrorMessage text={error} />}
+      {!loading && !error && <RecipeList recipes={recipes} />}
     </main>
   );
 }
