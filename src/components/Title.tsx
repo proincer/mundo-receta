@@ -6,4 +6,4 @@ type Props = {
 // Título principal reutilizable en todas las páginas
 export default function Title({ text }: Props) {
   return <h1 className="titulo">{text}</h1>;
-}
+} 
