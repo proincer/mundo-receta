@@ -216,3 +216,10 @@ body {
   font: inherit;
   font-weight: 400;
 }
+/* Gestalt, proximidad: los controles de búsqueda forman un grupo */
+.filtros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}

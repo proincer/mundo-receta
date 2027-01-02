@@ -45,3 +45,11 @@ export async function searchRecipes(text: string): Promise<Recipe[]> {
 
   return Array.isArray(data.meals) ? data.meals : [];
 }
+// Pide las categorías y devuelve solo sus nombres, en orden alfabético
+export async function getCategories(): Promise<string[]> {
+  const data = await request("categories.php");
+
+  // Describimos la única propiedad que nos interesa de cada categoría
+  const categories: { strCategory: string }[] = data.categories;
+  return categories.map((category) => category.strCategory).sort();
+}
