@@ -34,3 +34,62 @@ body {
   color: var(--color-principal);
   line-height: 1.2;
 }
+/* ---------- Cabecera ---------- */
+.cabecera {
+  background-color: var(--color-superficie);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+/* Logo a la izquierda y menú a la derecha */
+.cabecera-contenido {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 16px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  color: var(--color-principal);
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Gestalt, proximidad: los enlaces están juntos y se ven como un grupo */
+.menu {
+  display: flex;
+  gap: 8px;
+}
+
+/* Gestalt, similitud: mismo aspecto porque cumplen la misma función */
+.menu a {
+  padding: 8px 14px;
+  border-radius: 8px;
+  color: var(--color-texto);
+  text-decoration: none;
+}
+
+.menu a:hover {
+  background-color: var(--color-fondo);
+}
+
+/* NavLink pone la clase "active" en la página actual */
+.menu a.active {
+  background-color: var(--color-principal);
+  color: #ffffff;
+}
+
+/* ---------- Botón ---------- */
+.boton {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  background-color: var(--color-principal);
+  color: #ffffff;
+  text-decoration: none;
+}
