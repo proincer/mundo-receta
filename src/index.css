@@ -165,3 +165,31 @@ body {
 .tarjeta:focus-within {
   border-color: var(--color-principal);
 }
+/* ---------- Detalle de receta ---------- */
+.volver {
+  display: inline-block;
+  margin-bottom: 16px;
+  color: var(--color-principal);
+}
+
+/* Foto e ingredientes: en columnas si caben y, si no, uno debajo del otro */
+.detalle {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 32px;
+  align-items: start;
+}
+
+.detalle img {
+  width: 100%;
+  border-radius: 12px;
+}
+
+.detalle h2 {
+  margin-top: 0;
+}
+
+/* Respeta los saltos de línea que envía la API */
+.instrucciones {
+  white-space: pre-line;
+}

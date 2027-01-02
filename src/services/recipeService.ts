@@ -1,4 +1,5 @@
-import type { Recipe } from "../types/recipe";
+import type { Recipe, RecipeDetail } from "../types/recipe";
+import { getIngredients } from "../utils/getIngredients";
 
 // Parte común de todas las direcciones de la API
 const API_URL = "https://www.themealdb.com/api/json/v1/1";
@@ -22,4 +23,19 @@ export async function getRecipesByLetter(letter: string): Promise<Recipe[]> {
 
   // Si no hay resultados, la API no envía una lista: devolvemos una vacía
   return Array.isArray(data.meals) ? data.meals : [];
+}
+// Pide una receta completa por su id. Devuelve null si no existe
+export async function getRecipeById(id: string): Promise<RecipeDetail | null> {
+  const data = await request(`lookup.php?i=${encodeURIComponent(id)}`);
+
+  // Si no hay una lista con algún elemento, la receta no existe
+  if (!Array.isArray(data.meals) || data.meals.length === 0) {
+    return null;
+  }
+
+  // La API envía una lista con una sola receta: cogemos la primera
+  const meal = data.meals[0];
+
+  // Copiamos todos sus datos y añadimos la lista de ingredientes
+  return { ...meal, ingredients: getIngredients(meal) };
 }
