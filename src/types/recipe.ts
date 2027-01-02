@@ -7,3 +7,8 @@ export type Recipe = {
   strCountry: string | null; // Puede venir vacío
   strMealThumb: string;
 };
+// Receta completa: todo lo de Recipe y, además, estos datos
+export type RecipeDetail = Recipe & {
+  strInstructions: string;
+  ingredients: string[]; // La creamos nosotros, no viene de la API
+};
