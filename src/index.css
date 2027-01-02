@@ -193,3 +193,33 @@ body {
 .instrucciones {
   white-space: pre-line;
 }
+/* ---------- Búsqueda y filtros ---------- */
+/* Gestalt, proximidad: cada texto está pegado a su campo */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 600;
+}
+
+.campo-busqueda {
+  max-width: 420px;
+}
+
+.campo input,
+.campo select {
+  padding: 10px 12px;
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+  font: inherit;
+  font-weight: 400;
+}
+/* Gestalt, proximidad: los controles de búsqueda forman un grupo */
+.filtros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}

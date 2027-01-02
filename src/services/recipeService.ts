@@ -39,3 +39,17 @@ export async function getRecipeById(id: string): Promise<RecipeDetail | null> {
   // Copiamos todos sus datos y añadimos la lista de ingredientes
   return { ...meal, ingredients: getIngredients(meal) };
 }
+// Busca recetas cuyo nombre contenga un texto
+export async function searchRecipes(text: string): Promise<Recipe[]> {
+  const data = await request(`search.php?s=${encodeURIComponent(text)}`);
+
+  return Array.isArray(data.meals) ? data.meals : [];
+}
+// Pide las categorías y devuelve solo sus nombres, en orden alfabético
+export async function getCategories(): Promise<string[]> {
+  const data = await request("categories.php");
+
+  // Describimos la única propiedad que nos interesa de cada categoría
+  const categories: { strCategory: string }[] = data.categories;
+  return categories.map((category) => category.strCategory).sort();
+}
