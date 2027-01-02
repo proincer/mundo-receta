@@ -152,3 +152,16 @@ body {
   border-color: var(--color-principal);
   color: var(--color-principal);
 }
+/* ---------- Tarjeta como enlace ---------- */
+.tarjeta a {
+  display: block;
+  height: 100%;
+  color: inherit; /* Usa el color normal del texto, no el azul de los enlaces */
+  text-decoration: none;
+}
+
+/* Resalta la tarjeta al pasar el ratón o al llegar con el teclado */
+.tarjeta:hover,
+.tarjeta:focus-within {
+  border-color: var(--color-principal);
+}

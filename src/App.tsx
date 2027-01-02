@@ -3,6 +3,7 @@ import Header from "./components/Header";
 import HomePage from "./pages/HomePage";
 import NotFoundPage from "./pages/NotFoundPage";
 import RecipesPage from "./pages/RecipesPage";
+import RecipeDetailPage from "./pages/RecipeDetailPage";
 
 // Componente raíz: decide qué página mostrar según la dirección
 export default function App() {
@@ -16,6 +17,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/recetas" element={<RecipesPage />} />
+        <Route path="/recetas/:id" element={<RecipeDetailPage />} />
         {/* El asterisco recoge cualquier dirección que no exista */}
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
