@@ -39,3 +39,9 @@ export async function getRecipeById(id: string): Promise<RecipeDetail | null> {
   // Copiamos todos sus datos y añadimos la lista de ingredientes
   return { ...meal, ingredients: getIngredients(meal) };
 }
+// Busca recetas cuyo nombre contenga un texto
+export async function searchRecipes(text: string): Promise<Recipe[]> {
+  const data = await request(`search.php?s=${encodeURIComponent(text)}`);
+
+  return Array.isArray(data.meals) ? data.meals : [];
+}
